@@ -9,7 +9,7 @@
       "parentId": null,
       "name": "ExoApi",
       "scope": "collection",
-      "description": "Testes do CRUD de Projetos - Atividade 4"
+      "description": "Testes dos CRUDs de Projetos e Usuários - Atividades 4 e 5"
     },
     {
       "_id": "fld_exo_projetos",
@@ -93,6 +93,94 @@
       "name": "5. Deletar projeto (DELETE)",
       "method": "DELETE",
       "url": "https://localhost:7154/api/projetos/4",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -995,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "fld_exo_usuarios",
+      "_type": "request_group",
+      "parentId": "wrk_exo",
+      "name": "Usuarios",
+      "metaSortKey": 0
+    },
+    {
+      "_id": "req_exo_u1",
+      "_type": "request",
+      "parentId": "fld_exo_usuarios",
+      "name": "1. Listar usuários (GET)",
+      "method": "GET",
+      "url": "https://localhost:7154/api/usuarios",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -999,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_exo_u2",
+      "_type": "request",
+      "parentId": "fld_exo_usuarios",
+      "name": "2. Cadastrar usuário (POST)",
+      "method": "POST",
+      "url": "https://localhost:7154/api/usuarios",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"email_tres@sp.br\",\n  \"senha\": \"1234\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -998,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_exo_u3",
+      "_type": "request",
+      "parentId": "fld_exo_usuarios",
+      "name": "3. Buscar por id (GET)",
+      "method": "GET",
+      "url": "https://localhost:7154/api/usuarios/3",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -997,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_exo_u4",
+      "_type": "request",
+      "parentId": "fld_exo_usuarios",
+      "name": "4. Atualizar usuário (PUT)",
+      "method": "PUT",
+      "url": "https://localhost:7154/api/usuarios/3",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"email_quatro@sp.br\",\n  \"senha\": \"4321\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -996,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_exo_u5",
+      "_type": "request",
+      "parentId": "fld_exo_usuarios",
+      "name": "5. Deletar usuário (DELETE)",
+      "method": "DELETE",
+      "url": "https://localhost:7154/api/usuarios/3",
       "body": {},
       "headers": [],
       "metaSortKey": -995,

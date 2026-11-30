@@ -8,6 +8,7 @@ API REST em C#/.NET 6 com Entity Framework Core para a ExoApi (UC Desenvolviment
 |---|---|
 | 3 | Estrutura da API (Context, Model, Repository, Controller) e `GET` de projetos, testado no navegador |
 | 4 | Restante do CRUD de projetos (`POST`, `GET {id}`, `PUT`, `DELETE`), testado no Insomnia |
+| 5 | CRUD de usuários (model, repository, controller, `DbSet` e injeção de dependência), testado no Insomnia |
 
 ## Endpoints
 
@@ -18,6 +19,11 @@ API REST em C#/.NET 6 com Entity Framework Core para a ExoApi (UC Desenvolviment
 | POST | `/api/projetos` | Cadastra um projeto | 201 Created |
 | PUT | `/api/projetos/{id}` | Atualiza um projeto | 204 No Content |
 | DELETE | `/api/projetos/{id}` | Remove um projeto | 204 No Content / 400 Bad Request |
+| GET | `/api/usuarios` | Lista todos os usuários | 200 OK |
+| GET | `/api/usuarios/{id}` | Busca um usuário pelo id | 200 OK / 404 Not Found |
+| POST | `/api/usuarios` | Cadastra um usuário | 201 Created |
+| PUT | `/api/usuarios/{id}` | Atualiza um usuário | 204 No Content |
+| DELETE | `/api/usuarios/{id}` | Remove um usuário | 204 No Content / 400 Bad Request |
 
 ## Estrutura
 
@@ -25,8 +31,11 @@ API REST em C#/.NET 6 com Entity Framework Core para a ExoApi (UC Desenvolviment
 |---|---|---|
 | Contexts | ExoContext.cs | Conexão com o banco de dados |
 | Models | Projeto.cs | Entidade Projeto (Id, NomeDoProjeto, Area, Status) |
+| Models | Usuario.cs | Entidade Usuario (Id, Email, Senha) |
 | Repositories | ProjetoRepository.cs | Acesso aos dados (Listar, Cadastrar, BuscarporId, Atualizar, Deletar) |
+| Repositories | UsuarioRepository.cs | Acesso aos dados (Login, Listar, Cadastrar, BuscaPorId, Atualizar, Deletar) |
 | Controllers | ProjetosController.cs | Endpoints REST de `api/projetos` |
+| Controllers | UsuariosController.cs | Endpoints REST de `api/usuarios` |
 
 ## Como executar
 
@@ -44,7 +53,10 @@ dotnet run
 
 ## Testes no Insomnia
 
-Importe `insomnia/ExoApi-Insomnia.json` no Insomnia (**Import → From File**). A coleção traz as requisições na ordem do roteiro: listar, cadastrar o Projeto D, buscar o id 4, atualizar o id 4 e deletar o id 4.
+Importe `insomnia/ExoApi-Insomnia.json` no Insomnia (**Import → From File**). A coleção traz duas pastas com as requisições na ordem dos roteiros:
+
+- **Projetos:** listar, cadastrar o Projeto D, buscar, atualizar e deletar o id 4.
+- **Usuarios:** listar, cadastrar `email_tres@sp.br`, buscar, atualizar e deletar o id 3.
 
 Exemplo de corpo para `POST`:
 
