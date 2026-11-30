@@ -1,0 +1,103 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_source": "insomnia.desktop.app:v2023",
+  "resources": [
+    {
+      "_id": "wrk_exo",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "ExoApi",
+      "scope": "collection",
+      "description": "Testes do CRUD de Projetos - Atividade 4"
+    },
+    {
+      "_id": "fld_exo_projetos",
+      "_type": "request_group",
+      "parentId": "wrk_exo",
+      "name": "Projetos",
+      "metaSortKey": -1
+    },
+    {
+      "_id": "req_exo_1",
+      "_type": "request",
+      "parentId": "fld_exo_projetos",
+      "name": "1. Listar projetos (GET)",
+      "method": "GET",
+      "url": "https://localhost:7154/api/projetos",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -999,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_exo_2",
+      "_type": "request",
+      "parentId": "fld_exo_projetos",
+      "name": "2. Cadastrar projeto (POST)",
+      "method": "POST",
+      "url": "https://localhost:7154/api/projetos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nomeDoProjeto\": \"Projeto D - Senai FIT\",\n  \"area\": \"Saúde\",\n  \"status\": true\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -998,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_exo_3",
+      "_type": "request",
+      "parentId": "fld_exo_projetos",
+      "name": "3. Buscar por id (GET)",
+      "method": "GET",
+      "url": "https://localhost:7154/api/projetos/4",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -997,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_exo_4",
+      "_type": "request",
+      "parentId": "fld_exo_projetos",
+      "name": "4. Atualizar projeto (PUT)",
+      "method": "PUT",
+      "url": "https://localhost:7154/api/projetos/4",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nomeDoProjeto\": \"Projeto D - Senai Games\",\n  \"area\": \"Entretenimento\",\n  \"status\": false\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -996,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_exo_5",
+      "_type": "request",
+      "parentId": "fld_exo_projetos",
+      "name": "5. Deletar projeto (DELETE)",
+      "method": "DELETE",
+      "url": "https://localhost:7154/api/projetos/4",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -995,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    }
+  ]
+}
