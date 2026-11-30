@@ -1,5 +1,6 @@
 using Exo.WebApi.Models;
 using Exo.WebApi.Repositories;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Exo.WebApi.Controllers
@@ -46,7 +47,8 @@ namespace Exo.WebApi.Controllers
             return Ok(projeto);
         }
 
-        // PUT api/projetos/{id}
+        // PUT api/projetos/{id} (somente usuários autenticados)
+        [Authorize]
         [HttpPut("{id}")]
         public IActionResult Atualizar(int id, Projeto projeto)
         {
@@ -54,7 +56,8 @@ namespace Exo.WebApi.Controllers
             return StatusCode(204);
         }
 
-        // DELETE api/projetos/{id}
+        // DELETE api/projetos/{id} (somente usuários autenticados)
+        [Authorize]
         [HttpDelete("{id}")]
         public IActionResult Deletar(int id)
         {

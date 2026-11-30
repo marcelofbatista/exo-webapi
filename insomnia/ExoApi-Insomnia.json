@@ -9,7 +9,7 @@
       "parentId": null,
       "name": "ExoApi",
       "scope": "collection",
-      "description": "Testes dos CRUDs de Projetos e Usuários - Atividades 4 e 5"
+      "description": "Testes da API ExoApi - Atividades 4, 5 e 6. Faça o Login, copie o token e cole na variável 'token' do Base Environment."
     },
     {
       "_id": "fld_exo_projetos",
@@ -84,7 +84,11 @@
       ],
       "metaSortKey": -996,
       "settingRebuildPath": true,
-      "settingFollowRedirects": "global"
+      "settingFollowRedirects": "global",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
     },
     {
       "_id": "req_exo_5",
@@ -97,7 +101,11 @@
       "headers": [],
       "metaSortKey": -995,
       "settingRebuildPath": true,
-      "settingFollowRedirects": "global"
+      "settingFollowRedirects": "global",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
     },
     {
       "_id": "fld_exo_usuarios",
@@ -105,6 +113,15 @@
       "parentId": "wrk_exo",
       "name": "Usuarios",
       "metaSortKey": 0
+    },
+    {
+      "_id": "env_exo_base",
+      "_type": "environment",
+      "parentId": "wrk_exo",
+      "name": "Base Environment",
+      "data": {
+        "token": ""
+      }
     },
     {
       "_id": "req_exo_u1",
@@ -115,6 +132,7 @@
       "url": "https://localhost:7154/api/usuarios",
       "body": {},
       "headers": [],
+      "authentication": {},
       "metaSortKey": -999,
       "settingRebuildPath": true,
       "settingFollowRedirects": "global"
@@ -123,12 +141,12 @@
       "_id": "req_exo_u2",
       "_type": "request",
       "parentId": "fld_exo_usuarios",
-      "name": "2. Cadastrar usuário (POST)",
+      "name": "2. Login - gera o token (POST)",
       "method": "POST",
       "url": "https://localhost:7154/api/usuarios",
       "body": {
         "mimeType": "application/json",
-        "text": "{\n  \"email\": \"email_tres@sp.br\",\n  \"senha\": \"1234\"\n}"
+        "text": "{\n  \"email\": \"email@sp.br\",\n  \"senha\": \"1234\"\n}"
       },
       "headers": [
         {
@@ -136,6 +154,7 @@
           "value": "application/json"
         }
       ],
+      "authentication": {},
       "metaSortKey": -998,
       "settingRebuildPath": true,
       "settingFollowRedirects": "global"
@@ -146,9 +165,10 @@
       "parentId": "fld_exo_usuarios",
       "name": "3. Buscar por id (GET)",
       "method": "GET",
-      "url": "https://localhost:7154/api/usuarios/3",
+      "url": "https://localhost:7154/api/usuarios/2",
       "body": {},
       "headers": [],
+      "authentication": {},
       "metaSortKey": -997,
       "settingRebuildPath": true,
       "settingFollowRedirects": "global"
@@ -157,12 +177,12 @@
       "_id": "req_exo_u4",
       "_type": "request",
       "parentId": "fld_exo_usuarios",
-      "name": "4. Atualizar usuário (PUT)",
+      "name": "4. Atualizar usuário 2 (PUT) - exige token",
       "method": "PUT",
-      "url": "https://localhost:7154/api/usuarios/3",
+      "url": "https://localhost:7154/api/usuarios/2",
       "body": {
         "mimeType": "application/json",
-        "text": "{\n  \"email\": \"email_quatro@sp.br\",\n  \"senha\": \"4321\"\n}"
+        "text": "{\n  \"email\": \"email@sp.br\",\n  \"senha\": \"aaaaa1234\"\n}"
       },
       "headers": [
         {
@@ -170,6 +190,10 @@
           "value": "application/json"
         }
       ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
       "metaSortKey": -996,
       "settingRebuildPath": true,
       "settingFollowRedirects": "global"
@@ -178,11 +202,15 @@
       "_id": "req_exo_u5",
       "_type": "request",
       "parentId": "fld_exo_usuarios",
-      "name": "5. Deletar usuário (DELETE)",
+      "name": "5. Deletar usuário 2 (DELETE) - exige token",
       "method": "DELETE",
-      "url": "https://localhost:7154/api/usuarios/3",
+      "url": "https://localhost:7154/api/usuarios/2",
       "body": {},
       "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
       "metaSortKey": -995,
       "settingRebuildPath": true,
       "settingFollowRedirects": "global"
